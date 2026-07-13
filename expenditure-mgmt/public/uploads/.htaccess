@@ -1,0 +1,6 @@
+# Never allow direct execution of uploaded files
+&lt;FilesMatch "\.(php|phtml|php5|pl|py|jsp|asp|htm|html|shtml|sh|cgi)$"&gt;
+    Deny from all
+&lt;/FilesMatch&gt;
+Options -Indexes -ExecCGI
+AddType text/plain .php .phtml .php5 .pl .py .jsp .asp .htm .html .shtml .sh .cgi

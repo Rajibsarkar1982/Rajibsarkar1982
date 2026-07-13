@@ -1,0 +1,9 @@
+Options -Indexes
+&lt;IfModule mod_rewrite.c&gt;
+    RewriteEngine On
+&lt;/IfModule&gt;
+
+# Prevent script execution in uploads
+&lt;Directory "uploads"&gt;
+    php_flag engine off
+&lt;/Directory&gt;
