@@ -1,0 +1,115 @@
+{
+  "theme": "Clean professional light theme (Archetype 4: SWISS & HIGH-CONTRAST)",
+  "typography": {
+    "headings": {
+      "font": "Cabinet Grotesk",
+      "weights": ["Light", "Bold", "Black"],
+      "tracking": "tracking-tight",
+      "usage": "Use Cabinet Grotesk for all H1-H4. H1 max size is text-5xl. Use tight letter spacing."
+    },
+    "body": {
+      "font": "Satoshi",
+      "weights": ["Regular", "Medium"],
+      "tracking": "tracking-normal",
+      "usage": "Use for all body text, tables, and form inputs. Left-align dense content."
+    },
+    "mono": {
+      "font": "JetBrains Mono",
+      "usage": "Use for financial figures, amounts, and transaction IDs."
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#FFFFFF",
+      "secondary": "#FAFAFA",
+      "tertiary": "#F4F4F5"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#525252",
+      "tertiary": "#A1A1AA"
+    },
+    "accent": {
+      "brand": "#000000",
+      "success": "#059669",
+      "warning": "#D97706",
+      "danger": "#DC2626"
+    },
+    "border": "#E4E4E7",
+    "rules": "Never use pure transparent backgrounds over content. Tint neutral greys slightly. Use high contrast for hover states."
+  },
+  "visual enhancers": {
+    "borders": "Expose the skeleton. Use 1px subtle borders (border-border) to define grids and cards.",
+    "shadows": "No shadows by default. On hover, use sharp, heavy drop-shadows e.g., drop-shadow-[4px_4px_0_rgba(0,0,0,0.1)].",
+    "surfaces": "Solid backgrounds with hard bottom borders for headers. Use flat solid white for modals."
+  },
+  "component name": {
+    "forms": "Shadcn components (Input, Select, Form, Checkbox). Customize with sharp corners (rounded-none or rounded-sm).",
+    "tables": "Shadcn Table. Dense rows. Use stark status badges (solid black for Approved, outlined for Pending).",
+    "buttons": "Pill-shaped or sharp corners. Primary: bg-black text-white hover:bg-neutral-800. Secondary: border border-black hover:bg-neutral-100.",
+    "charts": "Shadcn Chart/Recharts. Use monotone lines and limited colors.",
+    "toasts": "Sonner (located in /app/frontend/src/components/ui/sonner.js)."
+  },
+  "grids": {
+    "dashboard_grid": "High Density Grid (Mode B). Base Grid: grid-cols-1 md:grid-cols-4. Gap: gap-4 or gap-6.",
+    "metrics": "Summary widgets: col-span-1. Primary data/charts: col-span-2 or col-span-3.",
+    "technical_rules": "Grid items MUST be direct children. Override default stretch with align-items: start where necessary."
+  },
+  "layouts": {
+    "navigation": "Left Sidebar (240-280px) for desktop, hamburger for mobile only. Include breadcrumbs in top header.",
+    "f_pattern_data": "Place critical numbers (Amount, Status) on the left or far right of lists for quick scanning.",
+    "spacing": "Generous spacing philosophy (p-6, p-8) inside containers, but dense inside tables. Containers with borders MUST have internal padding.",
+    "print_view": "Bank statement layout for reports: structured honesty, high contrast, remove sidebar, optimize for CSS @media print."
+  },
+  "motion": {
+    "hover_states": "All interactive elements must explicitly change color/transform on hover (e.g. -translate-y-1).",
+    "transitions": "Use specific properties (transition-colors, transition-transform duration-200 ease-out). NEVER use transition-all.",
+    "loading": "Use skeleton loaders matching final layout."
+  },
+  "accessibility": {
+    "contrast": "Minimum 4.5:1 for text. Explicitly set text color on hover (e.g., hover:bg-black hover:text-white).",
+    "test_ids": "All interactive and key informational elements MUST include data-testid attribute (e.g., data-testid='submit-expenditure-btn').",
+    "focus": "Focus states must have higher contrast than default."
+  },
+  "media": {
+    "icons": "Use lucide-react. Keep queries simple. Limit to 2-4 keywords.",
+    "images": "Use provided Unsplash URLs. Never use placeholder text or dummy image generators."
+  },
+  "3d libraries": {
+    "recommendation": "Not heavily required for this density-focused financial dashboard. Focus on 2D clarity (Recharts).",
+    "steps": "If visualizing complex spending trends, use Recharts for standard bar/line graphs."
+  },
+  "image urls": {
+    "login_background": {
+      "url": "https://images.unsplash.com/photo-1637625854255-d893202554f4",
+      "description": "Abstract white background with vertical lines. Full-screen background for Google OAuth login."
+    },
+    "brand_logo": {
+      "url": "https://images.unsplash.com/photo-1454117096348-e4abbeba002c",
+      "description": "Abstract geometric wall shape. Use as a brand motif in sidebar or hero."
+    },
+    "empty_state": {
+      "url": "https://images.unsplash.com/photo-1449247709967-d4461a6a6103",
+      "description": "Minimalist white office desk. Illustration for 'No pending approvals' or 'No bills' states."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement the 'Role-Metric-Density-Action' framework. Dashboards must lead with the single 'North Star' metric (e.g., Total Pending, Total Approved).",
+    "Admin role requires a queue for pending bills with preview capabilities.",
+    "Operator role requires a frictionless entry form.",
+    "Use F-Priority Layout: critical numbers top-left, secondary actions below.",
+    "For the Bill Search & Print view, design it like a formal bank statement that looks perfect when printed.",
+    "Override default Shadcn border-radius to '0' or '0.125rem' (rounded-sm) for a crisp Swiss look.",
+    "Use .js extension for all components as requested."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Create depth through layered design elements with z-index hierarchy.",
+    "You MUST NOT apply universal transition (transition: all).",
+    "You MUST NOT center align the app container (.App { text-align: center; }).",
+    "NEVER use placeholder URLs for images; use the provided Unsplash URLs.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "All interactive and key informational elements MUST include a data-testid attribute."
+  ]
+}
