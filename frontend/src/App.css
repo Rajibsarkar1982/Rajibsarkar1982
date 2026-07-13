@@ -1,34 +1,50 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Ledger OS — clean Swiss look */
+
+.App {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #0a0a0a;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Typography — pulled from Google Fonts (Space Grotesk stands in for Cabinet Grotesk / Inter for Satoshi) */
+body {
+  font-family: "Satoshi", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "ss01", "cv11";
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+h1, h2, h3, h4, .font-headline {
+  font-family: "Cabinet Grotesk", "Space Grotesk", "Satoshi", ui-sans-serif,
+    system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
-.App-link {
-    color: #61dafb;
+.font-mono, code, pre {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Force-nice text selection */
+::selection {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Table zebra hover already handled; keep default focus rings visible */
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+/* Print — bank-statement style */
+@media print {
+  html, body {
+    background: #ffffff !important;
+  }
+  .App {
+    background: #ffffff !important;
+  }
+  main {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
 }
